@@ -15,6 +15,7 @@ Você gera a API neste site: [https://www.pexels.com/api/](https://www.pexels.co
 
 ## Utilização:
 Você cria um arquivo de texto que será o texto narrado no vídeo.
+
 **Linux / Mac:**
 ```shell
 python3 criador_de_video --texto seu_texto.txt --saida seu_video
