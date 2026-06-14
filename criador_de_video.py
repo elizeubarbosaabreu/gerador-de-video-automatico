@@ -11,6 +11,19 @@ import subprocess
 import sys
 from dotenv import load_dotenv
 
+# Cores ANSI para melhorar a aparência
+class Cores:
+    VERMELHO = '\033[91m'
+    VERDE = '\033[92m'
+    AMARELO = '\033[93m'
+    AZUL = '\033[94m'
+    MAGENTA = '\033[95m'
+    CIANO = '\033[96m'
+    BRANCO = '\033[97m'
+    NEGRITO = '\033[1m'
+    SUBLINHADO = '\033[4m'
+    RESET = '\033[0m'
+
 import gc
 import json
 import hashlib
@@ -476,13 +489,13 @@ def _tocar_audio(path: Path):
 
 def menu_voz() -> str:
     while True:
-        print("\nEscolha a voz:")
-        print("1 - Masculina (Antonio) [padrão]")
-        print("2 - Feminina  (Francisca)")
-        print("3 - Feminina (Talita)")
-        print("4 - 🎙️  Clonar voz (OmniVoice)")
-        print("5 - 🎤  Gravar minha própria voz")
-        escolha = input("Opção [Enter = Masculina]: ").strip()
+        print(f"\n{Cores.CIANO}{Cores.NEGRITO}Escolha a voz:{Cores.RESET}")
+        print(f"  {Cores.VERDE}1{Cores.RESET} - Masculina (Antonio) {Cores.AMARELO}[padrão]{Cores.RESET}")
+        print(f"  {Cores.VERDE}2{Cores.RESET} - Feminina  (Francisca)")
+        print(f"  {Cores.VERDE}3{Cores.RESET} - Feminina (Talita)")
+        print(f"  {Cores.VERDE}4{Cores.RESET} - 🎙️  Clonar voz (OmniVoice)")
+        print(f"  {Cores.VERDE}5{Cores.RESET} - 🎤  Gravar minha própria voz")
+        escolha = input(f"\n{Cores.AZUL}Opção [Enter = Masculina]: {Cores.RESET}").strip()
 
         if escolha in ("", "1"):
             return VOICE_MASCULINA
@@ -495,32 +508,32 @@ def menu_voz() -> str:
         elif escolha == "5":
             return VOICE_GRAVAR
         else:
-            print("Opção inválida. Tente novamente.")
+            print(f"{Cores.VERMELHO}Opção inválida. Tente novamente.{Cores.RESET}")
 
 
 def menu_orientacao() -> Tuple[int, int, str]:
     while True:
-        print("\nEscolha a orientação do vídeo:")
-        print("1 - Retrato (vertical)")
-        print("2 - Paisagem (horizontal)")
-        escolha = input("Opção: ").strip()
+        print(f"\n{Cores.CIANO}{Cores.NEGRITO}Escolha a orientação do vídeo:{Cores.RESET}")
+        print(f"  {Cores.VERDE}1{Cores.RESET} - Retrato (vertical)")
+        print(f"  {Cores.VERDE}2{Cores.RESET} - Paisagem (horizontal)")
+        escolha = input(f"\n{Cores.AZUL}Opção: {Cores.RESET}").strip()
 
         if escolha == "1":
             return 1080, 1920, "portrait"
         elif escolha == "2":
             return 1920, 1080, "landscape"
         else:
-            print("Opção inválida. Tente novamente.")
+            print(f"{Cores.VERMELHO}Opção inválida. Tente novamente.{Cores.RESET}")
 
 
 def menu_modo() -> str:
     while True:
-        print("\nEscolha o modo:")
-        print("1 - Automático (baixa os vídeos automaticamente do pexels)")
-        print("2 - Interativo (termos de busca gerados pela IA podem ser editados)")
-        print("3 - Manual (você digita o termo antes da IA)")
-        print("4 - Local (usa vídeos da pasta media/)")
-        escolha = input("Opção: ").strip()
+        print(f"\n{Cores.CIANO}{Cores.NEGRITO}Escolha o modo:{Cores.RESET}")
+        print(f"  {Cores.VERDE}1{Cores.RESET} - Automático (baixa os vídeos automaticamente do pexels)")
+        print(f"  {Cores.VERDE}2{Cores.RESET} - Interativo (termos de busca gerados pela IA podem ser editados)")
+        print(f"  {Cores.VERDE}3{Cores.RESET} - Manual (você digita o termo antes da IA)")
+        print(f"  {Cores.VERDE}4{Cores.RESET} - Local (usa vídeos da pasta media/)")
+        escolha = input(f"\n{Cores.AZUL}Opção: {Cores.RESET}").strip()
 
         if escolha == "1":
             return "auto"
@@ -531,22 +544,22 @@ def menu_modo() -> str:
         elif escolha == "4":
             return "local"
         else:
-            print("Opção inválida. Tente novamente.")
+            print(f"{Cores.VERMELHO}Opção inválida. Tente novamente.{Cores.RESET}")
 
 
 def menu_quebra() -> str:
     while True:
-        print("\nEscolha como dividir o texto em clipes:")
-        print("1 - Por pontuação  (. ; ? !)  [padrão]")
-        print("2 - Por parágrafo  (linha em branco)")
-        escolha = input("Opção [Enter = Pontuação]: ").strip()
+        print(f"\n{Cores.CIANO}{Cores.NEGRITO}Escolha como dividir o texto em clipes:{Cores.RESET}")
+        print(f"  {Cores.VERDE}1{Cores.RESET} - Por pontuação  (. ; ? !)  {Cores.AMARELO}[padrão]{Cores.RESET}")
+        print(f"  {Cores.VERDE}2{Cores.RESET} - Por parágrafo  (linha em branco)")
+        escolha = input(f"\n{Cores.AZUL}Opção [Enter = Pontuação]: {Cores.RESET}").strip()
 
         if escolha in ("", "1"):
             return "pontuacao"
         elif escolha == "2":
             return "paragrafo"
         else:
-            print("Opção inválida. Tente novamente.")
+            print(f"{Cores.VERMELHO}Opção inválida. Tente novamente.{Cores.RESET}")
 
 
 def menu_clone_quality() -> str:
@@ -932,27 +945,46 @@ def confirmar_video_interativo(media_path: Path, video_url: str) -> bool:
 # PRÉ-AQUECIMENTO DE CACHE EM MODO AUTO
 # ──────────────────────────────────────────────────────────────────────────────
 
-def gerar_keywords_batch(frases: List[str], orientation_str: str, nicho: str, modo: str) -> None:
+def gerar_keywords_batch(
+    frases: List[str],
+    orientation_str: str,
+    nicho: str,
+    modo: str,
+    indices_faltantes: Optional[set] = None,
+) -> None:
     """
-    Pré-gera e cacheia keywords para todas as frases ANTES do loop principal.
+    Pré-gera e cacheia keywords para as frases ANTES do loop principal.
     Só executa em modo 'auto'.
+    Quando indices_faltantes é fornecido, gera keywords apenas para esses índices
+    (útil ao reutilizar clips existentes).
     """
     if modo != "auto":
         return
 
     total = len(frases)
-    print(f"\n🔑 Pré-gerando {total} keyword(s) via IA (modo auto)...")
+    indices_gerar = indices_faltantes if indices_faltantes is not None else set(range(total))
+    n_gerar = len(indices_gerar)
 
-    for i, frase in enumerate(frases, 1):
+    if n_gerar == 0:
+        print("\n🔑 Todos os clips serão reutilizados — nenhuma keyword a gerar.")
+        return
+
+    print(f"\n🔑 Pré-gerando {n_gerar} keyword(s) via IA (modo auto)...")
+
+    contador = 0
+    for i, frase in enumerate(frases):
+        if i not in indices_gerar:
+            continue
+        contador += 1
         cache_key = f"{frase}|{orientation_str}|{nicho}"
         if cache_key in KEYWORD_CACHE:
-            print(f"   [{i}/{total}] ✅ Cache: \"{KEYWORD_CACHE[cache_key]}\"")
+            print(f"   [{contador}/{n_gerar}] ✅ Cache: \"{KEYWORD_CACHE[cache_key]}\"")
             continue
         try:
             kw = palavra_chave_visual(frase, orientation_str, nicho)
-            print(f"   [{i}/{total}] 🔑 \"{kw}\"")
+            print(f"   [{contador}/{n_gerar}] 🔑 \"{kw}\"")
         except Exception as exc:
-            print(f"   [{i}/{total}] ⚠️  Falha: {exc}")
+            print(f"   [{contador}/{n_gerar}] ⚠️  Falha: {exc}")
 
     print("✅ Cache de keywords pronto.\n")
 
@@ -1245,13 +1277,7 @@ def imagem_para_clip(imagem: Path, audio: Path, saida: Path, out_w: int, out_h: 
 
     filtro = (
         f"scale={out_w}:{out_h}:force_original_aspect_ratio=increase,"
-        f"crop={out_w}:{out_h},"
-        "eq=contrast=1.1:brightness='0.02+random(1)*0.03':saturation=0.9,"
-        "noise=alls=20:allf=t+u,"
-        "crop=in_w-20:in_h-20:"
-        "x='if(lt(random(1),0.02), random(1)*20, 0)':"
-        "y='if(lt(random(2),0.02), random(2)*20, 0)',"
-        f"scale={out_w}:{out_h}"
+        f"crop={out_w}:{out_h}"
     )
 
     run([
@@ -1329,6 +1355,7 @@ def main():
         choices=["fast", "balanced", "quality"],
         default=None,
     )
+    parser.add_argument("--nicho", help="Nicho do vídeo (obrigatório para modo auto/interativo/manual)")
     args = parser.parse_args()
 
     # ── Seleção de voz ──────────────────────────────────────────────────
@@ -1500,12 +1527,20 @@ def main():
 
     # ── Nicho obrigatório (sempre solicitado, exceto modo local) ────────
     NICHO = ""
-    if MODO != "local":
+    if args.nicho:
+        NICHO = args.nicho
+        print(f'🏷  Nicho: "{NICHO}"')
+    elif MODO != "local":
         NICHO = detectar_nicho(texto)
 
     # ── Pré-aquecimento do cache de keywords (só modo auto) ─────────────
     if MODO != "local":
-        gerar_keywords_batch(frases, ORIENTATION_STR, NICHO, MODO)
+        indices_faltantes_kw = (
+            set(range(total)) - clips_existentes
+            if REUTILIZAR_CLIPS
+            else None
+        )
+        gerar_keywords_batch(frases, ORIENTATION_STR, NICHO, MODO, indices_faltantes_kw)
 
     clips = []
     videos_usados = set()
