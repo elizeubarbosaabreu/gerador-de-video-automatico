@@ -1,4 +1,4 @@
-#!/home/elizeu/.local/share/geradores_de_videos/bin/python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 import argparse
