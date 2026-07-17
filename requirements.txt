@@ -113,7 +113,7 @@ tensorboardX==2.6.5
 threadpoolctl==3.6.0
 tokenizers==0.22.2
 tomlkit==0.14.0
-torch==2.11.0
+torch==2.13.0
 torchaudio==2.11.0
 tqdm==4.67.3
 transformers==5.5.4
